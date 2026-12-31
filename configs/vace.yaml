@@ -1,0 +1,118 @@
+# Unified VDOT / VDOT++ VACE-14B distillation recipe (arXiv:2610.03221, Appendix C)
+# Set `method: "vdot"` to switch to balanced squared-L2 OTD (VDOT, CVPR 2026).
+method: "vdotpp"
+
+generator_ckpt: false
+generator_fsdp_wrap_strategy: size
+real_score_fsdp_wrap_strategy: size
+fake_score_fsdp_wrap_strategy: size
+gen_name: Wan2.1-VACE-14B
+real_name: Wan2.1-VACE-14B
+fake_name: Wan2.1-VACE-14B
+text_encoder_fsdp_wrap_strategy: size
+
+generator_cpu_offload: true
+fake_score_cpu_offload: true
+
+scheduler_type: unipc
+scheduler_shift: 16.0
+
+denoising_step_list:
+- 1000
+- 750
+- 500
+- 250
+warp_denoising_step: true
+use_lora: false
+
+ts_schedule: false
+num_train_timestep: 1000
+timestep_shift: 16.0
+guidance_scale: 3.0
+denoising_loss_type: flow
+
+mixed_precision: true
+seed: 42
+sharding_strategy: full
+lr: 2.0e-06
+lr_critic: 4.0e-07
+discriminator_lr_multiplier: 1.0
+beta1: 0.0
+beta2: 0.999
+beta1_critic: 0.0
+beta2_critic: 0.999
+weight_decay: 0.01
+max_steps: 2100
+
+model_type: vace
+
+data_path: "${oc.env:VDOT_DATA_INDEX,data/train.csv}"
+artgrid_gt_base: "${oc.env:VDOT_GT_ROOT,data/gt}"
+
+batch_size: 1
+ema_weight: 0.999
+ema_start_step: 200
+log_iters: 300
+gc_interval: 50
+dfake_gen_update_ratio: 5
+min_score_timestep: 0
+gradient_checkpointing: true
+num_frame_per_block: 3
+load_raw_video: false
+gradient_accumulation_steps: 1
+
+image_or_video_shape:
+- 1
+- 21
+- 16
+- 60
+- 104
+
+use_gan: true
+gan_mode: "accumulate"
+gan_start_step: 900
+gan_g_every_n: 5
+gan_every_n: 10
+gan_split_forward: false
+gan_layer_ids:
+- 15
+- 25
+- 35
+- 39
+relativistic_discriminator: true
+concat_time_embeddings: true
+discriminator_warmup_steps: 0
+critic_timestep_shift: 12
+gan_g_weight: 0.05
+gan_d_weight: 0.01
+r1_weight: 30
+r2_weight: 0
+r1_sigma: 0.1
+r2_sigma: 0.05
+
+logdir: "outputs/vace"
+
+wandb_key: ""
+wandb_entity: ""
+wandb_project: "vdot_pp_vace"
+
+negative_prompt: '色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走'
+
+ot_scales:
+- 2
+ot_scale_weights:
+- 1.0
+ot_scale_iters: [60]
+ot_eps: 0.1
+ot_alpha: 10.0
+ot_cost_type: "l1"
+ot_tau:
+- 0.1
+- 10.0
+
+task_adaptive: false
+w_dmd_base: 0.9
+w_ot_base: 0.1
+
+model_kwargs:
+  timestep_shift: 16.0

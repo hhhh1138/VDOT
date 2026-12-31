@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vdotpp"
+version = "0.1.0"
+description = "VDOT & VDOT++: Unified Few-Step Video Generation via Optimal Transport Distillation"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[project.scripts]
+vdotpp = "vdotpp.launch:main"
+
+[tool.setuptools.packages.find]
+include = ["vdotpp*"]

@@ -1,0 +1,1 @@
+from .bi_training_pose import BiTrainingPosePipeline

@@ -1,0 +1,22 @@
+# Install CUDA-compatible torch==2.6.0 and torchvision==0.21.0 first.
+# Install flash-attn==2.7.4.post1 after PyTorch (`pip install flash-attn==2.7.4.post1 --no-build-isolation`).
+diffusers==0.37.1
+transformers==4.51.3
+tokenizers==0.21.4
+accelerate==1.12.0
+peft==0.18.1
+omegaconf==2.3.0
+wandb==0.21.1
+numpy==1.26.0
+pandas==2.3.2
+decord==0.6.0
+einops==0.8.2
+easydict==1.13
+ftfy==6.3.1
+imageio==2.37.4
+imageio-ffmpeg==0.6.0
+safetensors==0.7.0
+opencv-python
+Pillow
+tqdm
+sentencepiece

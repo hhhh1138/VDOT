@@ -1,0 +1,9 @@
+[
+  {
+    "latent": "latents/example.pt",
+    "text_emb": "text_embs/example.pt",
+    "prompt": "A small sailboat crosses a calm lake.",
+    "clip_fea": "clip_features/example.pt",
+    "y": "conditions/example.pt"
+  }
+]
