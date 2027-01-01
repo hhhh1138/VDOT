@@ -2,7 +2,7 @@
 set -euo pipefail
 
 MODELS_ROOT="${VDOT_MODELS_ROOT:-wan_models}"
-CKPT_PATH="${CKPT_PATH:-checkpoints/vdotpp/vace_14b/model.pt}"
+CKPT_PATH="${CKPT_PATH:-checkpoints/vdotpp/VACE/vdotpp.pt}"
 BENCH_JSON="${BENCH_JSON:-examples/vace.jsonl}"
 DATA_DIR="${DATA_DIR:-examples}"
 SAVE_DIR="${SAVE_DIR:-outputs/infer_vace}"

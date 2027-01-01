@@ -32,7 +32,7 @@ This is the official unified repository for **VDOT** (CVPR 2026) and **VDOT++**,
 
 ## 📢 News
 
-- [2026/10] We release the [VDOT++ paper](https://arxiv.org/abs/2610.03221) and the unified VDOT / VDOT++ training and inference codebase. Distilled VDOT++ checkpoints will be uploaded soon.
+- [2026/10] We release the [VDOT++ paper](https://arxiv.org/abs/2610.03221), [project page](https://yutongwang1012.github.io/VDOTpp), [distilled weights](https://huggingface.co/yutongwang1012/VDOTpp) (`T2V`, `I2V`, `VACE`), and the unified VDOT / VDOT++ training and inference codebase.
 - [2026/03] We release [VDOT-14B weights](https://huggingface.co/yutongwang1012/VDOT) and the [UVCBench](https://huggingface.co/datasets/yutongwang1012/UVCBench) benchmark dataset.
 - [2026/02] [VDOT](https://vdot-page.github.io/) is accepted by **CVPR 2026**.
 - [2025/12] We release the [VDOT paper](https://arxiv.org/abs/2512.06802), a 4-step unified controllable video creation model.
@@ -65,7 +65,7 @@ pip install -e .
 | Wan2.1-T2V-14B | [`Wan-AI/Wan2.1-T2V-14B`](https://huggingface.co/Wan-AI/Wan2.1-T2V-14B) | Base 14B T2V DiT, UMT5 text encoder, tokenizer, and VAE |
 | Wan2.1-I2V-14B-480P | [`Wan-AI/Wan2.1-I2V-14B-480P`](https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P) | Base 14B I2V DiT and CLIP image encoder |
 | Wan2.1-VACE-14B | [`Wan-AI/Wan2.1-VACE-14B`](https://huggingface.co/Wan-AI/Wan2.1-VACE-14B) | Base 14B VACE controllable DiT, UMT5, and VAE |
-| VDOT++ Distilled *(coming soon)* | [`yutongwang1012/VDOTpp`](https://huggingface.co/yutongwang1012/VDOTpp) | 4-step distilled T2V-14B, I2V-14B, and VACE-14B generators |
+| VDOT++ Distilled | [`yutongwang1012/VDOTpp`](https://huggingface.co/yutongwang1012/VDOTpp) | `T2V/vdotpp.pt`, `I2V/vdotpp.pt`, and `VACE/vdotpp.pt` (4-step BF16 generators) |
 | VDOT-14B (CVPR 2026) | [`yutongwang1012/VDOT`](https://huggingface.co/yutongwang1012/VDOT) | `vdot-weights/vdot_14b.pt` (4-step balanced-$\ell_2$ VACE-14B generator) |
 
 `scripts/download.sh` downloads base models, distilled checkpoints, and UVCBench:
@@ -109,13 +109,13 @@ All distilled VDOT and VDOT++ generators run **4-step** UniPC sampling at **832�
 
 ```bash
 # 1. Text-to-Video (VDOT++ 14B)
-CKPT_PATH=checkpoints/vdotpp/t2v_14b/model.pt bash scripts/infer_t2v.sh
+CKPT_PATH=checkpoints/vdotpp/T2V/vdotpp.pt bash scripts/infer_t2v.sh
 
 # 2. Image-to-Video (VDOT++ 14B)
-CKPT_PATH=checkpoints/vdotpp/i2v_14b/model.pt bash scripts/infer_i2v.sh
+CKPT_PATH=checkpoints/vdotpp/I2V/vdotpp.pt bash scripts/infer_i2v.sh
 
 # 3. VACE Controllable Video Creation (VDOT++ 14B or CVPR'26 VDOT-14B)
-CKPT_PATH=checkpoints/vdotpp/vace_14b/model.pt bash scripts/infer_vace.sh
+CKPT_PATH=checkpoints/vdotpp/VACE/vdotpp.pt bash scripts/infer_vace.sh
 CKPT_PATH=checkpoints/vdot/vdot-weights/vdot_14b.pt bash scripts/infer_vace.sh
 ```
 
@@ -123,7 +123,7 @@ You can also invoke the unified Python CLI directly and pass backend flags after
 
 ```bash
 python -m vdotpp infer --task t2v --models-root wan_models -- \
-  --checkpoint_path checkpoints/vdotpp/t2v_14b/model.pt \
+  --checkpoint_path checkpoints/vdotpp/T2V/vdotpp.pt \
   --prompt_path examples/prompts.txt \
   --save_dir outputs/infer_t2v
 ```
@@ -206,8 +206,8 @@ Generator checkpoints are saved atomically to `<output>/checkpoint_XXXXXX/model.
 
 - [x] VDOT (CVPR 2026) VACE-14B weights and UVCBench evaluation benchmark
 - [x] Unified VDOT / VDOT++ distillation training & 4-step inference code
-- [ ] Release VDOT++ distilled weights (`T2V-14B`, `I2V-14B`, `VACE-14B`)
-- [ ] Launch VDOT++ project page
+- [x] Release VDOT++ distilled weights (`T2V-14B`, `I2V-14B`, `VACE-14B`)
+- [x] Launch VDOT++ project page
 
 ## 📖 Citation
 

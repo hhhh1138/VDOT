@@ -2,7 +2,7 @@
 set -euo pipefail
 
 MODELS_ROOT="${VDOT_MODELS_ROOT:-wan_models}"
-CKPT_PATH="${CKPT_PATH:-checkpoints/vdotpp/i2v_14b/model.pt}"
+CKPT_PATH="${CKPT_PATH:-checkpoints/vdotpp/I2V/vdotpp.pt}"
 TEST_JSON="${TEST_JSON:-examples/i2v.json}"
 IMAGE_DIR="${IMAGE_DIR:-examples}"
 SAVE_DIR="${SAVE_DIR:-outputs/infer_i2v}"

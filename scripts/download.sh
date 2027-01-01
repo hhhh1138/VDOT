@@ -2,12 +2,11 @@
 set -euo pipefail
 
 # Configurable directories and HuggingFace repositories.
-# Update VDOTPP_HF_REPO once the VDOT++ distilled weights are publicly released.
 MODELS_ROOT="${VDOT_MODELS_ROOT:-wan_models}"
 CKPT_DIR="${VDOTPP_CKPT_DIR:-checkpoints}"
 BENCH_DIR="${UVCBENCH_DIR:-benchmarks/UVCBench}"
 
-VDOTPP_HF_REPO="${VDOTPP_HF_REPO:-yutongwang1012/VDOTpp}"   # Placeholder until public release
+VDOTPP_HF_REPO="${VDOTPP_HF_REPO:-yutongwang1012/VDOTpp}"
 VDOT_HF_REPO="${VDOT_HF_REPO:-yutongwang1012/VDOT}"
 UVCBENCH_HF_REPO="${UVCBENCH_HF_REPO:-yutongwang1012/UVCBench}"
 

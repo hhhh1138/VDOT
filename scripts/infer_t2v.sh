@@ -2,7 +2,7 @@
 set -euo pipefail
 
 MODELS_ROOT="${VDOT_MODELS_ROOT:-wan_models}"
-CKPT_PATH="${CKPT_PATH:-checkpoints/vdotpp/t2v_14b/model.pt}"
+CKPT_PATH="${CKPT_PATH:-checkpoints/vdotpp/T2V/vdotpp.pt}"
 PROMPT_PATH="${PROMPT_PATH:-examples/prompts.txt}"
 SAVE_DIR="${SAVE_DIR:-outputs/infer_t2v}"
 
