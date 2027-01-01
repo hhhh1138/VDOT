@@ -4,7 +4,7 @@
 
 <div align="center">
 
-[![VDOT++ Website](https://img.shields.io/badge/Website-VDOT%2B%2B-blue)](https://vdotpp-page.github.io/)
+[![VDOT++ Website](https://img.shields.io/badge/Website-VDOT%2B%2B-blue)](https://yutongwang1012.github.io/VDOTpp)
 [![VDOT++ arXiv](https://img.shields.io/badge/arXiv-2610.03221-red)](https://arxiv.org/abs/2610.03221)
 [![VDOT++ Weights](https://img.shields.io/badge/%F0%9F%A4%97%20Weights-VDOT%2B%2B-yellow)](https://huggingface.co/yutongwang1012/VDOTpp)
 <br/>
